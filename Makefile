@@ -5,7 +5,7 @@ NAME = $(shell cat package.json | grep 'name":' | cut -c 12- | rev | cut -c 3- |
 DESC = $(shell cat package.json | grep 'description":' | cut -c 19- | rev | cut -c 3- | rev)
 VERSION = $(shell cat package.json | grep 'version":' | cut -c 15- | rev | cut -c 3- | rev)
 WORKSPACE = pkg
-ZIMBRA_ZIMLET_NEXTCLOUD_VERSION = 1.0.18
+ZIMBRA_ZIMLET_NEXTCLOUD_VERSION = 1.0.19
 
 .PHONY: clean all
 
@@ -25,7 +25,7 @@ all: zimbra-zimlet-pkg
 
 download:
 	mkdir downloads
-	wget -O downloads/$(NAME).zip https://files.zimbra.com/downloads/nextcloud/9.0.0.p34/$(NAME).zip
+	wget -O downloads/$(NAME).zip ${OCI_PAR_URL}patch-binaries/10.1.23/$(NAME).zip
 
 stage-zimlet-zip:
 	install -T -D downloads/$(NAME).zip build/stage/$(NAME)/opt/zimbra/zimlets-network/$(NAME).zip
