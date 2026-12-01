@@ -85,14 +85,6 @@ jobs:
       resource_class: small
       <<: *build_job_steps
 
-   build_u18:
-      working_directory: ~/zimbra-zimlet-nextcloud-talk
-      shell: /bin/bash -eo pipefail
-      docker:
-         - image: zimbra/zm-base-os:devcore-ubuntu-18.04
-      resource_class: small
-      <<: *build_job_steps
-
    build_c9:
       working_directory: ~/zimbra-zimlet-nextcloud-talk
       shell: /bin/bash -eo pipefail
@@ -133,25 +125,31 @@ workflows:
                - checkout
             context:
                - docker-dev-registry
+               - oracle
          - build_u22:
             requires:
                - checkout
             context:
                - docker-dev-registry
+               - oracle
          - build_u20:
             requires:
                - checkout
-         - build_u18:
-            requires:
-               - checkout
+            context:
+               - docker-dev-registry
+               - oracle
          - build_c9:
             requires:
                - checkout
             context:
                - docker-dev-registry
+               - oracle
          - build_c8:
             requires:
                - checkout
+            context:
+               - docker-dev-registry
+               - oracle
 
          - deploy_s3_hold:
             type: approval
@@ -159,12 +157,12 @@ workflows:
                - build_u24
                - build_u22
                - build_u20
-               - build_u18
                - build_c9
                - build_c8
 
          - deploy_s3:
             context:
                - oracle
+               - docker-dev-registry
             requires:
                - deploy_s3_hold
